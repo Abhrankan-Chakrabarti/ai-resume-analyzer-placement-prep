@@ -12,13 +12,14 @@ An intelligent, automated platform designed for final-year students to bridge th
 ## 🛠️ Tech Stack
 
 - **Frontend:** React.js / Next.js, Tailwind CSS
-- **Backend:** Python (FastAPI / Flask)
-- **AI/NLP:** Google Gemini API / OpenAI API, PyPDF
-- **Database:** PostgreSQL / MySQL / MongoDB
+- **Backend:** Python (FastAPI)
+- **AI/NLP:** Google Gemini API (via the `google-genai` SDK), PyPDF
+- **Database:** SQLite for local development (default), PostgreSQL/MySQL supported via `DATABASE_URL` for production
 
 ## 🚀 Getting Started
 
 ### Backend Setup
+
 1. Navigate to the backend folder:
    ```bash
    cd backend
@@ -32,18 +33,19 @@ An intelligent, automated platform designed for final-year students to bridge th
    ```bash
    pip install -r requirements.txt
    ```
-4. Create a `.env` file and add your credentials:
-   ```env
-   DATABASE_URL=your_database_url
-   GEMINI_API_KEY=your_gemini_api_key
-   JWT_SECRET=your_jwt_secret_key
+4. Copy `.env.example` to `.env` and fill in your credentials:
+   ```bash
+   cp .env.example .env
    ```
+   Get a Gemini API key at https://aistudio.google.com/apikey (free tier available).
 5. Run the server:
    ```bash
    uvicorn app.main:app --reload
    ```
+6. Verify it's running: `curl http://localhost:8000/health` should return `{"status":"ok"}`. Interactive API docs are at `http://localhost:8000/docs`.
 
 ### Frontend Setup
+
 1. Navigate to the frontend folder:
    ```bash
    cd frontend
@@ -58,4 +60,5 @@ An intelligent, automated platform designed for final-year students to bridge th
    ```
 
 ## 📜 License
+
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -1,0 +1,40 @@
+from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, EmailStr, ConfigDict
+
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class UserAnalytics(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    email: str
+    latest_resume_score: Optional[float] = None
+    total_interviews_taken: int
+    total_identified_skills: int
+
+
+class ResumeAnalysisOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    filename: str
+    ats_score: Optional[float]
+    feedback: Optional[str]
+    identified_skills: Optional[str]
+    suggested_roles: Optional[str]
+    created_at: datetime
