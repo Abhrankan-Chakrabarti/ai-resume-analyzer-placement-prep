@@ -38,3 +38,21 @@ class ResumeAnalysisOut(BaseModel):
     identified_skills: Optional[str]
     suggested_roles: Optional[str]
     created_at: datetime
+
+
+class RoadmapRequest(BaseModel):
+    target_role: str
+
+
+class RoadmapWeek(BaseModel):
+    week_number: int
+    focus: str
+    tasks: list[str]
+
+
+class RoadmapOut(BaseModel):
+    id: int
+    target_role: str
+    weeks: list[RoadmapWeek]
+    priority_skills_to_learn: list[str]
+    created_at: datetime

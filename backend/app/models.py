@@ -16,6 +16,7 @@ class User(Base):
 
     resume_analyses = relationship("ResumeAnalysis", back_populates="user")
     interview_sessions = relationship("InterviewSession", back_populates="user")
+    skill_roadmaps = relationship("SkillRoadmap", back_populates="user")
 
     @property
     def latest_resume_score(self):
@@ -61,3 +62,15 @@ class InterviewSession(Base):
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     user = relationship("User", back_populates="interview_sessions")
+
+
+class SkillRoadmap(Base):
+    __tablename__ = "skill_roadmaps"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    target_role = Column(String, nullable=False)
+    roadmap_json = Column(Text, nullable=False)  # serialized week-by-week plan
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    user = relationship("User", back_populates="skill_roadmaps")

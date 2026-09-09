@@ -17,6 +17,20 @@ export interface ResumeAnalysis {
   created_at: string;
 }
 
+export interface RoadmapWeek {
+  week_number: number;
+  focus: string;
+  tasks: string[];
+}
+
+export interface Roadmap {
+  id: number;
+  target_role: string;
+  weeks: RoadmapWeek[];
+  priority_skills_to_learn: string[];
+  created_at: string;
+}
+
 class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) {
@@ -83,6 +97,18 @@ export async function analyzeResume(token: string, file: File) {
     body: formData,
   });
   return handleResponse<ResumeAnalysis>(res);
+}
+
+export async function generateRoadmap(token: string, targetRole: string) {
+  const res = await fetch(`${API_URL}/placement/roadmap`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ target_role: targetRole }),
+  });
+  return handleResponse<Roadmap>(res);
 }
 
 export { ApiError };
