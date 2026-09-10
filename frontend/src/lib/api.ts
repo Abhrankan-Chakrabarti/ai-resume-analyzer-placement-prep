@@ -31,6 +31,25 @@ export interface Roadmap {
   created_at: string;
 }
 
+export interface InterviewMessage {
+  role: "user" | "model";
+  content: string;
+  created_at: string;
+}
+
+export interface InterviewSession {
+  id: number;
+  target_role: string;
+  status: "in_progress" | "completed";
+  created_at: string;
+}
+
+export interface InterviewTurn {
+  session: InterviewSession;
+  message: InterviewMessage;
+  is_complete: boolean;
+}
+
 class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) {
@@ -109,6 +128,30 @@ export async function generateRoadmap(token: string, targetRole: string) {
     body: JSON.stringify({ target_role: targetRole }),
   });
   return handleResponse<Roadmap>(res);
+}
+
+export async function startInterview(token: string, targetRole: string) {
+  const res = await fetch(`${API_URL}/placement/interview/start`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ target_role: targetRole }),
+  });
+  return handleResponse<InterviewTurn>(res);
+}
+
+export async function respondToInterview(token: string, sessionId: number, answer: string) {
+  const res = await fetch(`${API_URL}/placement/interview/${sessionId}/respond`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ answer }),
+  });
+  return handleResponse<InterviewTurn>(res);
 }
 
 export { ApiError };

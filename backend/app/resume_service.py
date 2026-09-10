@@ -53,14 +53,17 @@ def analyze_resume(resume_text: str) -> dict:
         raise ValueError("No extractable text found in this PDF (it may be a scanned image).")
 
     client = get_client()
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=ANALYSIS_PROMPT.format(resume_text=resume_text[:15000]),  # keep prompt bounded
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2,
-        ),
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=ANALYSIS_PROMPT.format(resume_text=resume_text[:15000]),  # keep prompt bounded
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                temperature=0.2,
+            ),
+        )
+    except Exception as e:
+        raise RuntimeError(f"Gemini API call failed: {e}")
 
     try:
         result = json.loads(response.text)

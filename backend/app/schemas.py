@@ -56,3 +56,34 @@ class RoadmapOut(BaseModel):
     weeks: list[RoadmapWeek]
     priority_skills_to_learn: list[str]
     created_at: datetime
+
+
+class InterviewStartRequest(BaseModel):
+    target_role: str
+
+
+class InterviewRespondRequest(BaseModel):
+    answer: str
+
+
+class InterviewMessageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    role: str
+    content: str
+    created_at: datetime
+
+
+class InterviewSessionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    target_role: str
+    status: str
+    created_at: datetime
+
+
+class InterviewTurnOut(BaseModel):
+    session: InterviewSessionOut
+    message: InterviewMessageOut
+    is_complete: bool

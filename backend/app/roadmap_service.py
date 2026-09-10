@@ -26,17 +26,20 @@ def generate_roadmap(target_role: str, current_skills: list[str]) -> dict:
         raise ValueError("target_role is required")
 
     client = get_client()
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=ROADMAP_PROMPT.format(
-            target_role=target_role,
-            current_skills=", ".join(current_skills) if current_skills else "none listed yet",
-        ),
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.3,
-        ),
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=ROADMAP_PROMPT.format(
+                target_role=target_role,
+                current_skills=", ".join(current_skills) if current_skills else "none listed yet",
+            ),
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                temperature=0.3,
+            ),
+        )
+    except Exception as e:
+        raise RuntimeError(f"Gemini API call failed: {e}")
 
     try:
         result = json.loads(response.text)

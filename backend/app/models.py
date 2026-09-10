@@ -26,7 +26,7 @@ class User(Base):
 
     @property
     def total_interviews_taken(self):
-        return len(self.interview_sessions)
+        return sum(1 for s in self.interview_sessions if s.status == "completed")
 
     @property
     def total_identified_skills(self):
@@ -58,10 +58,26 @@ class InterviewSession(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    role = Column(String, nullable=False)
+    target_role = Column(String, nullable=False)
+    status = Column(String, nullable=False, default="in_progress")  # in_progress | completed
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     user = relationship("User", back_populates="interview_sessions")
+    messages = relationship(
+        "InterviewMessage", back_populates="session", order_by="InterviewMessage.id"
+    )
+
+
+class InterviewMessage(Base):
+    __tablename__ = "interview_messages"
+
+    id = Column(Integer, primary_key=True, index=True)
+    session_id = Column(Integer, ForeignKey("interview_sessions.id"), nullable=False)
+    role = Column(String, nullable=False)  # "user" (candidate) or "model" (interviewer)
+    content = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    session = relationship("InterviewSession", back_populates="messages")
 
 
 class SkillRoadmap(Base):
