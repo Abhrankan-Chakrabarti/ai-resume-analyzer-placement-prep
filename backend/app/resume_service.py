@@ -3,6 +3,7 @@ import json
 from google import genai
 from google.genai import types
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 from app.config import settings
 
@@ -23,8 +24,11 @@ def get_client() -> genai.Client:
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:
     import io
-    reader = PdfReader(io.BytesIO(file_bytes))
-    text_parts = [page.extract_text() or "" for page in reader.pages]
+    try:
+        reader = PdfReader(io.BytesIO(file_bytes))
+        text_parts = [page.extract_text() or "" for page in reader.pages]
+    except PyPdfError as e:
+        raise ValueError(f"Couldn't read this PDF -- it may be corrupted, malformed, or password-protected: {e}")
     return "\n".join(text_parts).strip()
 
 

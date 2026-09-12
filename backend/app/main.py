@@ -1,12 +1,19 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from contextlib import asynccontextmanager
+
 from app.database import Base, engine
 from app.routers import auth, resume, placement
 
-Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="AI Resume Analyzer & Placement Preparation System")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+app = FastAPI(title="AI Resume Analyzer & Placement Preparation System", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
