@@ -66,37 +66,7 @@ Placement cells cannot provide repeated, individualized resume and interview coa
 
 ## 04 / System Architecture — Three-Tier Client-Server Design
 
-```text
-┌─────────────────────────────┐
-│ CLIENT TIER                 │
-│ Next.js / React             │
-│ Authentication, PDF upload, │
-│ resume results, roadmap,    │
-│ mock interview, dashboard   │
-└──────────────┬──────────────┘
-               │ HTTP requests (REST) / JSON responses
-               ▼
-┌─────────────────────────────┐
-│ APPLICATION TIER            │
-│ FastAPI                     │
-│ REST endpoints              │
-│ JWT authentication          │
-│ bcrypt password hashing     │
-│ PDF text extraction (pypdf) │
-│ Business logic and prompts  │
-└──────────┬───────────┬──────┘
-           │           │ prompts / generated content
-           ▼           ▼
-┌────────────────────┐  ┌────────────────────────┐
-│ DATABASE TIER      │  │ EXTERNAL API TIER      │
-│ Relational DB      │  │ Google Gemini          │
-│ SQLAlchemy         │  │ Resume analysis        │
-│ User accounts      │  │ Skill roadmap          │
-│ Resume analyses    │  │ Interview questions    │
-│ Roadmaps           │  │ and feedback           │
-│ Interview history  │  └────────────────────────┘
-└────────────────────┘
-```
+![System architecture block diagram: client, application, database, and external API tiers](assets/system-architecture.jpeg)
 
 **Workflow:** Next.js client → FastAPI application → SQLAlchemy database and Google Gemini API.
 
